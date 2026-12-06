@@ -18,13 +18,10 @@ find_package(Git QUIET)
 set(ATARI800_COMMIT "b49865e63f5675c798d0122a5ff65c89b2f2748b")
 set(ATARI800_URL "https://github.com/atari800/atari800")
 
-# FujiNet pin: the fork's master, a merge of FujiNetWIFI master (with the BoIP
-# idle-wait fix #2247 and the SSE disconnect log fix #2246). The fork URL is
-# used because the commit is a merge absent from a plain upstream clone; move
-# to FujiNetWIFI master when the restart fixes (patched in by
-# tools/fujinet/build-fujinet-desktop.sh) are upstream.
-set(FUJINET_COMMIT "251d473f37d8b62616d24f61d9faf08c52b5fc77")
-set(FUJINET_URL "https://github.com/tschak909/fujinet-firmware")
+# FujiNet pin: fujinet-firmware master (a60742caf). The restart fixes master
+# still lacks are patched in by tools/fujinet/build-fujinet-desktop.sh.
+set(FUJINET_COMMIT "a60742cafd06fe3b90ac100dbafc1c032f644ee1")
+set(FUJINET_URL "https://github.com/FujiNetWIFI/fujinet-firmware")
 
 # a800_provide_dependency(NAME <n> PATH <p> SENTINEL <file> OVERRIDE <VAR>
 #                         RESULT <out> [URL <u> COMMIT <c>]

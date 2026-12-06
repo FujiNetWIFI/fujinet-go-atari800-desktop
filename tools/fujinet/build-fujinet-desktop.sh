@@ -681,12 +681,15 @@ patch("lib/bus/DaisyChain.cpp", [
     (
         'void DaisyChain::addDevice(virtualDevice *newDev, fujiDeviceID_t devID)\n'
         '{\n'
+        '    // setup() can run more than once: a device is on the chain once\n'
+        '    if (entryForDevice(newDev))\n'
+        '        return;\n'
         '    _daisyChain.push_front({newDev, devID});\n'
         '    return;\n'
         '}\n',
         'void DaisyChain::addDevice(virtualDevice *newDev, fujiDeviceID_t devID)\n'
         '{\n'
-        '    // setup runs again when the runtime restarts: one entry per device\n'
+        '    // setup() can run more than once: a device is on the chain once\n'
         '    if (entryForDevice(newDev))\n'
         '        return;\n'
         '    _daisyChain.push_front({newDev, devID});\n'
