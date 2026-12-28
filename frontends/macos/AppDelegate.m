@@ -771,6 +771,7 @@ static NSString *str(const char *s)
     const int i = a800session_pref_find("aspect");
     if (i >= 0) a800session_pref_set_choice(_session, i, a800session_pref_get_choice(_session, i) == 0 ? 1 : 0);
     [self applyView];
+    [_settings refreshRows];
 }
 
 - (void)toggleSmooth:(id)sender
@@ -778,6 +779,7 @@ static NSString *str(const char *s)
     (void)sender;
     a800session_set_int(_session, "smooth", !a800session_get_int(_session, "smooth", 0));
     [self applyView];
+    [_settings refreshRows];
 }
 
 - (void)toggle80col:(id)sender
@@ -808,25 +810,26 @@ static NSString *str(const char *s)
     (void)sender;
     if (!_settings) {
         __weak A800AppDelegate *weakSelf = self;
-        _settings = [[A800SettingsWindow alloc] initWithSession:_session
-            onLive:^{ [weakSelf applyView]; }
-            onClosed:^(int applied) {
-                A800AppDelegate *me = weakSelf;
-                if (!me) return;
-                [me applyView];
-                [me->_controllers refresh];
-                if (applied == A800_APPLY_POWER) [me say:@"Power cycled with the new configuration"];
-                else if (applied == A800_APPLY_RESTART) [me say:@"Restarted with the new options"];
-                [me updateStatus];
-            }];
-        /* the Input page: Open Controllers, and a gamepad's port or Reset Controls changed */
-        _settings.openControllers = ^{
+        _settings = [[A800SettingsWindow alloc] initWithSession:_session];
+        _settings.onLive = ^{ [weakSelf applyView]; };
+        _settings.onClosed = ^(int applied) {
             A800AppDelegate *me = weakSelf;
-            if (me) [me->_controllers show];
+            if (!me) return;
+            [me applyView];
+            [me->_controllers refresh];
+            if (applied == A800_APPLY_POWER) [me say:@"Power cycled with the new configuration"];
+            else if (applied == A800_APPLY_RESTART) [me say:@"Restarted with the new options"];
+            [me updateStatus];
         };
-        _settings.controlsChanged = ^{
+        _settings.onInput = ^{
             A800AppDelegate *me = weakSelf;
             if (me) [me->_controllers refresh];
+        };
+        _settings.onControls = ^(BOOL open) {
+            A800AppDelegate *me = weakSelf;
+            if (!me) return;
+            if (open) [me->_controllers show];
+            else [me->_controllers refresh];
         };
     }
     [_settings show];

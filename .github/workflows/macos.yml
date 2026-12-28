@@ -120,6 +120,20 @@ jobs:
         working-directory: build
         run: ctest --output-on-failure -LE network
 
+      - name: Settings test, in full
+        if: always()
+        working-directory: build
+        run: ctest -R '^settings$' -V
+
+      # What the Settings window looks like, for whoever has no Mac.
+      - name: Upload the Settings pictures
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: macos-settings-pictures
+          path: build/settings-pictures
+          if-no-files-found: warn
+
       # What the bundle links: system frameworks, SDL3, and libfujinet beside
       # the binary -- nothing from the runner's Homebrew.
       - name: Linked libraries

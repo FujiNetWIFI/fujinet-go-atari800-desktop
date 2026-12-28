@@ -1,27 +1,18 @@
 /*
- * The Settings window, built from the session's preference table
- * (a800session_pref) like the other frontends' Preferences.
+ * A800SettingsWindow -- the Settings window: Machine, Peripherals, ROMs, Video,
+ * Audio, Input and FujiNet. A toolbar picks the pane, and the window is as tall as it.
+ * SettingsWindow.m says when each setting applies; the panes are made from
+ * a800session_pref's table.
  *
  * Copyright (C) 2026 Thomas Cherryhomes
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
 
-#import <Cocoa/Cocoa.h>
+#import "settings/SettingsTable.h"
 
 #include "a800session.h"
 
-@interface A800SettingsWindow : NSObject <NSWindowDelegate, NSTextFieldDelegate, NSTabViewDelegate>
-/* onLive runs after each live change (the view follows); onClosed when the
- * window closes, with the a800_apply that applying the rest needed. */
-- (instancetype)initWithSession:(a800session *)session
-                         onLive:(void (^)(void))onLive
-                       onClosed:(void (^)(int applied))onClosed;
-- (void)show;
-/* Runs from the Input page's Open Controllers button (the app shows the
- * Controllers window). */
-@property (nonatomic, copy) void (^openControllers)(void);
-/* Runs after the Input page changed a gamepad's port or put the default
- * controls back (the Controllers window reads them again). */
-@property (nonatomic, copy) void (^controlsChanged)(void);
+@interface A800SettingsWindow : FujiSettingsTable
+- (instancetype)initWithSession:(a800session *)session;
 @end

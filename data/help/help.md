@@ -485,8 +485,8 @@ file, shared by the GNOME and KDE apps on the computer.
 
 <!-- only: macos -->
 
-On a Mac this window is called **Settings** (in the app menu), and its
-pages are tabs.
+On a Mac this window is called **Settings** (in the app menu), and has a
+pane for each page, picked in its toolbar.
 
 <!-- end -->
 
@@ -657,7 +657,7 @@ What is in the controller ports, and how the sticks and the keyboard behave. App
 ### Controls buttons
 
 - **Reset Controls**: puts the default keys and gamepad buttons back, and every
-  gamepad on *Automatic*. It asks first.
+  gamepad on *Automatic*.
 - **Open Controllers**: opens the Controllers window (see
   [Controllers window](#controllers-window)).
 
